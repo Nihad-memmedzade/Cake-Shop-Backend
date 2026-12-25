@@ -11,4 +11,15 @@ class User(Base):
     fullName = Column(String(80), nullable=False)
     email = Column(String(160), unique=True, index=True, nullable=False)
     passwordHash = Column(String(255), nullable=False)
-    createdAt = Column(DateTime(timezone=True), server_default=func.now())
+
+    role = Column(
+        String(20),
+        nullable=False,
+        default="customer",
+        server_default="customer",
+    )
+
+    createdAt = Column(
+        DateTime(timezone=True),
+        server_default=func.now(),
+    )
