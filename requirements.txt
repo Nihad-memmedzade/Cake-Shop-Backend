@@ -1,5 +1,9 @@
-fastapi
-uvicorn
-sqlalchemy
-psycopg2-binary
-pydantic
+fastapi>=0.115.6,<1
+uvicorn[standard]>=0.34,<1
+sqlalchemy>=2.0.36,<2.2
+psycopg2-binary>=2.9.10,<3
+pydantic>=2.10,<3
+pgvector>=0.3.6,<1
+sentence-transformers>=3.4,<6
+transformers>=4.48,<5
+torch>=2.6,<3
