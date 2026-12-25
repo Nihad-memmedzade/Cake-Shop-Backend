@@ -1,14 +1,38 @@
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import ORIGINS
 from app.database import Base, engine
-from app import db_models
-from app.routers import auth, cart, orders, products, reviews, wishlist
+from app.routers import (
+    admin_analytics,
+    auth,
+    cart,
+    dynamic_pricing,
+    hybrid_search,
+    orders,
+    products,
+    reviews,
+    semantic_search,
+    wishlist,
+)
 
-app = FastAPI()
 
-Base.metadata.create_all(bind=engine)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    yield
+    engine.dispose()
+
+
+app = FastAPI(
+    lifespan=lifespan,
+    title="Cake House API",
+    description="AI-Powered E-Commerce Platform",
+    version="1.0.0",
+)
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,14 +42,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(auth.router)
-app.include_router(products.router)
-app.include_router(reviews.router)
-app.include_router(wishlist.router)
-app.include_router(cart.router)
-app.include_router(orders.router)
+
+for module in (
+    auth,
+    products,
+    reviews,
+    wishlist,
+    cart,
+    orders,
+    semantic_search,
+    hybrid_search,
+    dynamic_pricing,
+    admin_analytics,
+):
+    app.include_router(module.router)
 
 
 @app.get("/")
 def home():
-    return {"message": "Cake shop API is working"}
+    return {
+        "message": "Cake House API is working",
+        "status": "success",
+    }

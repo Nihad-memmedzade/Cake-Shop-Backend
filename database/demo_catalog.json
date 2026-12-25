@@ -1,0 +1,624 @@
+[
+  {
+    "id": 1,
+    "title": "Chocolate Dream Cake",
+    "quantity": 5,
+    "category": "Celebration Cake",
+    "flavor": "Chocolate",
+    "tags": [
+      "Nut Free"
+    ],
+    "price": 45,
+    "discountedPrice": 39,
+    "rating": 4.8,
+    "images": [
+      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c",
+      "https://images.unsplash.com/photo-1578985545062-69928b1d9587"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Rich chocolate cake with creamy frosting.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Şokoladlı xəyal tortu",
+    "titlePl": "Tort czekoladowy Marzenie",
+    "descriptionAz": "Krem örtüklü şokoladlı tort.",
+    "descriptionPl": "Tort z intensywną czekoladą i kremem.",
+    "categoryAz": "Bayram tortu",
+    "categoryPl": "Tort okolicznościowy",
+    "flavorAz": "Şokolad",
+    "flavorPl": "Czekolada"
+  },
+  {
+    "id": 2,
+    "title": "Strawberry Cream Cake",
+    "quantity": 14,
+    "category": "Fruit Cake",
+    "flavor": "Strawberry",
+    "tags": [
+      "Low Sugar",
+      "Nut Free"
+    ],
+    "price": 50,
+    "discountedPrice": 44,
+    "rating": 4.7,
+    "images": [
+      "https://images.unsplash.com/photo-1565958011703-44f9829ba187"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      },
+      {
+        "id": 2,
+        "label": "Medium"
+      }
+    ],
+    "description": "Soft strawberry cream cake.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Çiyələkli krem tortu",
+    "titlePl": "Tort truskawkowy z kremem",
+    "descriptionAz": "Yumşaq biskvit və çiyələkli krem.",
+    "descriptionPl": "Delikatny biszkopt z kremem truskawkowym.",
+    "categoryAz": "Meyvəli tort",
+    "categoryPl": "Tort owocowy",
+    "flavorAz": "Çiyələk",
+    "flavorPl": "Truskawka"
+  },
+  {
+    "id": 3,
+    "title": "Red Velvet Cake",
+    "quantity": 24,
+    "category": "Classic Cake",
+    "flavor": "Red Velvet",
+    "tags": [
+      "Dairy Free"
+    ],
+    "price": 55,
+    "discountedPrice": 48,
+    "rating": 4.9,
+    "images": [
+      "https://images.unsplash.com/photo-1586788680434-30d324b2d46f"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Classic red velvet cake.",
+    "isNewArrival": false,
+    "isTopRated": true,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Qırmızı məxmər tortu",
+    "titlePl": "Tort Red Velvet",
+    "descriptionAz": "Klassik qırmızı məxmər tortu.",
+    "descriptionPl": "Klasyczny tort Red Velvet.",
+    "categoryAz": "Klassik tort",
+    "categoryPl": "Tort klasyczny",
+    "flavorAz": "Qırmızı məxmər",
+    "flavorPl": "Red Velvet"
+  },
+  {
+    "id": 4,
+    "title": "Vanilla Birthday Cake",
+    "quantity": 10,
+    "category": "Birthday Cake",
+    "flavor": "Vanilla",
+    "tags": [
+      "Nut Free",
+      "Low Sugar"
+    ],
+    "price": 40,
+    "discountedPrice": 35,
+    "rating": 4.6,
+    "images": [
+      "https://images.unsplash.com/photo-1551024601-bec78aea704b"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Perfect birthday vanilla cake.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Vanilli ad günü tortu",
+    "titlePl": "Waniliowy tort urodzinowy",
+    "descriptionAz": "Ad günü üçün vanilli tort.",
+    "descriptionPl": "Tort waniliowy na urodziny.",
+    "categoryAz": "Ad günü tortu",
+    "categoryPl": "Tort urodzinowy",
+    "flavorAz": "Vanil",
+    "flavorPl": "Wanilia"
+  },
+  {
+    "id": 5,
+    "title": "Caramel Cheesecake",
+    "quantity": 5,
+    "category": "Cheesecake",
+    "flavor": "Caramel",
+    "tags": [
+      "Gluten Free"
+    ],
+    "price": 60,
+    "discountedPrice": 52,
+    "rating": 4.9,
+    "images": [
+      "https://images.unsplash.com/photo-1533134242443-d4fd215305ad"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      },
+      {
+        "id": 2,
+        "label": "Medium"
+      }
+    ],
+    "description": "Creamy caramel cheesecake.",
+    "isNewArrival": false,
+    "isTopRated": true,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Karamelli çizkeyk",
+    "titlePl": "Sernik karmelowy",
+    "descriptionAz": "Karamelli kremli çizkeyk.",
+    "descriptionPl": "Kremowy sernik z karmelem.",
+    "categoryAz": "Çizkeyk",
+    "categoryPl": "Sernik",
+    "flavorAz": "Karamel",
+    "flavorPl": "Karmel"
+  },
+  {
+    "id": 6,
+    "title": "Blueberry Delight Cake",
+    "quantity": 14,
+    "category": "Fruit Cake",
+    "flavor": "Blueberry",
+    "tags": [
+      "Vegan",
+      "Low Sugar"
+    ],
+    "price": 48,
+    "discountedPrice": 42,
+    "rating": 4.5,
+    "images": [
+      "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      },
+      {
+        "id": 2,
+        "label": "Medium"
+      }
+    ],
+    "description": "Fresh blueberry cake.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Qaragiləli tort",
+    "titlePl": "Tort borówkowy",
+    "descriptionAz": "Təzə qaragiləli yüngül tort.",
+    "descriptionPl": "Tort ze świeżymi borówkami.",
+    "categoryAz": "Meyvəli tort",
+    "categoryPl": "Tort owocowy",
+    "flavorAz": "Qaragilə",
+    "flavorPl": "Borówka"
+  },
+  {
+    "id": 7,
+    "title": "Oreo Crunch Cake",
+    "quantity": 24,
+    "category": "Celebration Cake",
+    "flavor": "Oreo",
+    "tags": [
+      "Nut Free"
+    ],
+    "price": 58,
+    "discountedPrice": 49,
+    "rating": 4.8,
+    "images": [
+      "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Oreo layered cake.",
+    "isNewArrival": true,
+    "isTopRated": false,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Oreo peçenyeli xırtıldayan tort",
+    "titlePl": "Chrupiący tort Oreo",
+    "descriptionAz": "Oreo peçenyeli qatlı tort.",
+    "descriptionPl": "Warstwowy tort z ciastkami Oreo.",
+    "categoryAz": "Bayram tortu",
+    "categoryPl": "Tort okolicznościowy",
+    "flavorAz": "Oreo",
+    "flavorPl": "Oreo"
+  },
+  {
+    "id": 8,
+    "title": "Lemon Fresh Cake",
+    "quantity": 10,
+    "category": "Fresh Cake",
+    "flavor": "Lemon",
+    "tags": [
+      "Vegan",
+      "Dairy Free",
+      "Low Sugar"
+    ],
+    "price": 43,
+    "discountedPrice": 0,
+    "rating": 4.4,
+    "images": [
+      "https://images.unsplash.com/photo-1576618148400-f54bed99fcfd"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      }
+    ],
+    "description": "Light lemon cake.",
+    "isNewArrival": true,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Limonlu tort",
+    "titlePl": "Tort cytrynowy",
+    "descriptionAz": "Yüngül limonlu tort.",
+    "descriptionPl": "Lekki tort cytrynowy.",
+    "categoryAz": "Yüngül tort",
+    "categoryPl": "Lekki tort",
+    "flavorAz": "Limon",
+    "flavorPl": "Cytryna"
+  },
+  {
+    "id": 9,
+    "title": "Black Forest Cake",
+    "quantity": 5,
+    "category": "Classic Cake",
+    "flavor": "Cherry Chocolate",
+    "tags": [
+      "Nut Free"
+    ],
+    "price": 62,
+    "discountedPrice": 54,
+    "rating": 4.9,
+    "images": [
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Classic black forest cake.",
+    "isNewArrival": true,
+    "isTopRated": true,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Qara meşə tortu",
+    "titlePl": "Tort szwarcwaldzki",
+    "descriptionAz": "Albalı və şokoladlı klassik tort.",
+    "descriptionPl": "Klasyczny tort czekoladowy z wiśniami.",
+    "categoryAz": "Klassik tort",
+    "categoryPl": "Tort klasyczny",
+    "flavorAz": "Albalı və şokolad",
+    "flavorPl": "Wiśnia i czekolada"
+  },
+  {
+    "id": 10,
+    "title": "Pistachio Honey Cake",
+    "quantity": 14,
+    "category": "Premium Cake",
+    "flavor": "Pistachio",
+    "tags": [
+      "Gluten Free"
+    ],
+    "price": 68,
+    "discountedPrice": 0,
+    "rating": 4.8,
+    "images": [
+      "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Premium pistachio cake.",
+    "isNewArrival": true,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": true,
+    "titleAz": "Püstəli bal tortu",
+    "titlePl": "Tort pistacjowy z miodem",
+    "descriptionAz": "Bal və püstəli tort.",
+    "descriptionPl": "Tort z pistacjami i miodem.",
+    "categoryAz": "Premium tort",
+    "categoryPl": "Tort premium",
+    "flavorAz": "Püstə",
+    "flavorPl": "Pistacja"
+  },
+  {
+    "id": 11,
+    "title": "Lemon Blueberry Cake",
+    "quantity": 24,
+    "category": "Fruit Cake",
+    "flavor": "Blueberry",
+    "tags": [],
+    "price": 48,
+    "discountedPrice": 42,
+    "rating": 4.5,
+    "images": [
+      "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      },
+      {
+        "id": 2,
+        "label": "Medium"
+      }
+    ],
+    "description": "Lemon cream and blueberries.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Limonlu və qaragiləli tort",
+    "titlePl": "Cytrynowy tort borówkowy",
+    "descriptionAz": "Limonlu krem və qaragilə ilə meyvəli tort.",
+    "descriptionPl": "Tort z kremem cytrynowym i borówkami.",
+    "categoryAz": "Meyvəli tort",
+    "categoryPl": "Tort owocowy",
+    "flavorAz": "Qaragilə",
+    "flavorPl": "Borówka"
+  },
+  {
+    "id": 12,
+    "title": "Pistachio Cream Cake",
+    "quantity": 10,
+    "category": "Premium Cake",
+    "flavor": "Pistachio",
+    "tags": [],
+    "price": 68,
+    "discountedPrice": 0,
+    "rating": 4.8,
+    "images": [
+      "https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Sponge cake with pistachio cream.",
+    "isNewArrival": true,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": true,
+    "titleAz": "Püstəli krem tortu",
+    "titlePl": "Tort z kremem pistacjowym",
+    "descriptionAz": "Püstəli krem ilə yumşaq biskvit.",
+    "descriptionPl": "Biszkopt z lekkim kremem pistacjowym.",
+    "categoryAz": "Premium tort",
+    "categoryPl": "Tort premium",
+    "flavorAz": "Püstə",
+    "flavorPl": "Pistacja"
+  },
+  {
+    "id": 13,
+    "title": "Oreo Cookies Cake",
+    "quantity": 5,
+    "category": "Celebration Cake",
+    "flavor": "Oreo",
+    "tags": [],
+    "price": 58,
+    "discountedPrice": 49,
+    "rating": 4.8,
+    "images": [
+      "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Cream cake with Oreo cookie crumbs.",
+    "isNewArrival": true,
+    "isTopRated": false,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Oreo peçenyeli tort",
+    "titlePl": "Tort z ciasteczkami Oreo",
+    "descriptionAz": "Oreo qırıntıları və krem ilə tort.",
+    "descriptionPl": "Tort z kremem i okruszkami ciastek Oreo.",
+    "categoryAz": "Bayram tortu",
+    "categoryPl": "Tort okolicznościowy",
+    "flavorAz": "Oreo",
+    "flavorPl": "Oreo"
+  },
+  {
+    "id": 14,
+    "title": "Caramel Delight Cake",
+    "quantity": 14,
+    "category": "Celebration Cake",
+    "flavor": "Caramel",
+    "tags": [],
+    "price": 60,
+    "discountedPrice": 52,
+    "rating": 4.9,
+    "images": [
+      "https://images.unsplash.com/photo-1533134242443-d4fd215305ad"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 1,
+        "label": "Small"
+      },
+      {
+        "id": 2,
+        "label": "Medium"
+      }
+    ],
+    "description": "Caramel layers with soft cream.",
+    "isNewArrival": false,
+    "isTopRated": true,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Karamelli ləzzət tortu",
+    "titlePl": "Tort karmelowy",
+    "descriptionAz": "Karamelli qatlar və yumşaq krem.",
+    "descriptionPl": "Warstwy karmelowe z delikatnym kremem.",
+    "categoryAz": "Bayram tortu",
+    "categoryPl": "Tort okolicznościowy",
+    "flavorAz": "Karamel",
+    "flavorPl": "Karmel"
+  },
+  {
+    "id": 15,
+    "title": "Vanilla Raspberry Cake",
+    "quantity": 24,
+    "category": "Birthday Cake",
+    "flavor": "Vanilla",
+    "tags": [],
+    "price": 40,
+    "discountedPrice": 35,
+    "rating": 4.6,
+    "images": [
+      "https://images.unsplash.com/photo-1551024601-bec78aea704b"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 2,
+        "label": "Medium"
+      },
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Vanilla cream and fresh raspberries.",
+    "isNewArrival": false,
+    "isTopRated": false,
+    "isBestSeller": false,
+    "isLimitedEdition": false,
+    "titleAz": "Vanilli və moruqlu tort",
+    "titlePl": "Tort waniliowy z malinami",
+    "descriptionAz": "Moruqlu içlik və vanilli krem.",
+    "descriptionPl": "Malinowe nadzienie i krem waniliowy.",
+    "categoryAz": "Ad günü tortu",
+    "categoryPl": "Tort urodzinowy",
+    "flavorAz": "Vanil",
+    "flavorPl": "Wanilia"
+  },
+  {
+    "id": 16,
+    "title": "Cherry Chocolate Cake",
+    "quantity": 10,
+    "category": "Classic Cake",
+    "flavor": "Cherry Chocolate",
+    "tags": [],
+    "price": 49,
+    "discountedPrice": 0,
+    "rating": 4.9,
+    "images": [
+      "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e"
+    ],
+    "brand": "Cake House",
+    "sizes": [
+      {
+        "id": 3,
+        "label": "Large"
+      }
+    ],
+    "description": "Cherry filling with chocolate cream.",
+    "isNewArrival": true,
+    "isTopRated": true,
+    "isBestSeller": true,
+    "isLimitedEdition": true,
+    "titleAz": "Albalılı şokoladlı tort",
+    "titlePl": "Tort czekoladowy z wiśniami",
+    "descriptionAz": "Albalılı içlik və şokoladlı krem.",
+    "descriptionPl": "Wiśniowe nadzienie i krem czekoladowy.",
+    "categoryAz": "Klassik tort",
+    "categoryPl": "Tort klasyczny",
+    "flavorAz": "Albalı və şokolad",
+    "flavorPl": "Wiśnia i czekolada"
+  }
+]

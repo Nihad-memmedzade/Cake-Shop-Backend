@@ -4,6 +4,7 @@ from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
 from app.db_models.product import Product
+from app.services.inventory import product_sizes
 
 SUPPORTED_PRODUCT_LANGUAGES = {"en", "az", "pl"}
 
@@ -33,6 +34,7 @@ def product_to_dict(product: Product, lang: str | None = "en") -> dict:
         "id": product.id,
         "title": localized_value(product, "title", product_lang),
         "quantity": product.quantity,
+        "stock": product.quantity,
         "category": localized_value(product, "category", product_lang),
         "flavor": localized_value(product, "flavor", product_lang),
         "tags": product.tags or [],
@@ -41,7 +43,7 @@ def product_to_dict(product: Product, lang: str | None = "en") -> dict:
         "rating": product.rating,
         "images": product.images or [],
         "brand": product.brand,
-        "sizes": product.sizes or [],
+        "sizes": product_sizes(product),
         "description": localized_value(product, "description", product_lang),
         "isNewArrival": product.isNewArrival,
         "isTopRated": product.isTopRated,
@@ -79,31 +81,3 @@ def get_product_model_or_404(db: Session, product_id: int) -> Product:
         raise HTTPException(status_code=404, detail="Product not found")
 
     return product
-
-
-def get_product_price(product: dict) -> float:
-    discounted_price = product.get("discountedPrice") or 0
-
-    if discounted_price > 0:
-        return float(discounted_price)
-
-    return float(product["price"])
-
-
-def get_product_with_quantity(
-    db: Session,
-    product_id: int,
-    quantity: int,
-    size: str | None = None,
-    lang: str | None = "en",
-) -> dict | None:
-    product = find_product(db, product_id, lang)
-
-    if product is None:
-        return None
-
-    return {
-        **product,
-        "quantity": quantity,
-        "selectedSize": size,
-    }

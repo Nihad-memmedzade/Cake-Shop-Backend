@@ -1,6 +1,6 @@
 import os
+import secrets
 from pathlib import Path
-
 
 BASE_DIR = Path(__file__).resolve().parents[2]
 
@@ -23,11 +23,10 @@ def load_env_file() -> None:
 
 load_env_file()
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://cake_house_user:cake_house_password@localhost:5432/cake_house_db",
-)
-SECRET_KEY = os.getenv("SECRET_KEY", "change-this-secret-key-in-production")
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+
+DATABASE_URL = os.getenv("DATABASE_URL") or "postgresql+psycopg2:///cake_house"
+SECRET_KEY = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 
 ORIGINS = [
@@ -38,3 +37,14 @@ ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+
+
+if APP_ENV in {"production", "prod"}:
+    if not os.getenv("DATABASE_URL"):
+        raise RuntimeError("DATABASE_URL must be configured in production")
+    if (
+        not os.getenv("SECRET_KEY")
+        or len(SECRET_KEY.strip()) < 32
+        or SECRET_KEY.startswith("change-this")
+    ):
+        raise RuntimeError("A unique SECRET_KEY must be configured in production")

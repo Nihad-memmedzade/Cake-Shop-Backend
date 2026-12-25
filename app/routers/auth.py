@@ -11,7 +11,7 @@ from app.core.security import (
 )
 from app.database import get_db
 from app.db_models.user import User
-from app.models.auth import (
+from app.schemas.auth import (
     AuthResponse,
     ChangePassword,
     UpdateProfile,
@@ -104,4 +104,3 @@ def change_password(
     db.commit()
 
     return {"message": "Password changed successfully"}
-

@@ -1,0 +1,13 @@
+﻿language,method,evaluated_queries,mean_precision_at_5,mean_recall_at_5,mean_precision_returned,median_latency_ms
+ALL,hybrid,15,0.44,1.0,0.4867,18.11
+ALL,keyword,15,0.4,0.9333,1.0,2.11
+ALL,semantic,15,0.28,0.6,0.28,16.05
+az,hybrid,5,0.44,1.0,0.44,18.29
+az,keyword,5,0.36,0.8667,1.0,2.1
+az,semantic,5,0.16,0.3,0.16,16.05
+en,hybrid,5,0.44,1.0,0.46,17.26
+en,keyword,5,0.44,1.0,1.0,2.01
+en,semantic,5,0.4,0.9,0.4,14.89
+pl,hybrid,5,0.44,1.0,0.56,18.32
+pl,keyword,5,0.4,0.9333,1.0,2.28
+pl,semantic,5,0.28,0.6,0.28,16.32

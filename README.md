@@ -1,672 +1,92 @@
-# Cake House Backend API
+# Cake House API
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white)
-![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-ORM-D71F00)
-![Status](https://img.shields.io/badge/status-active-success)
+FastAPI serves the Cake House React storefront and the administrator dashboard. The application stores customer accounts, reviews, wishlists, carts, orders and a multilingual product catalogue in PostgreSQL. Search and recommendations use pgvector. See [BASLA.md](BASLA.md) for the combined Azerbaijani setup guide.
 
-Backend REST API for the **Cake House** e-commerce website. It manages products, authentication, user profiles, carts, wishlists, reviews, orders and multilingual product data.
+## Responsibilities
 
-## Features
+| Path | Responsibility |
+| --- | --- |
+| `main.py` | Application lifecycle, CORS and route registration |
+| `app/core` | Configuration, token handling, password verification and access control |
+| `app/db_models` | SQLAlchemy tables and relationships |
+| `app/schemas` | Pydantic validation and public response contracts |
+| `app/routers` | HTTP endpoints, authentication dependencies and request parameters |
+| `app/services` | Stock control, checkout, order history, catalogue filters, ranking, pricing suggestions and analytics |
+| `scripts` | Catalogue import and export, embedding generation and evaluation |
+| `database` | Multilingual demonstration data |
+| `evaluation` | Relevance labels and historical measurements |
+| `tests` | Unit, HTTP contract and PostgreSQL integration tests |
 
-- User registration and login
-- Bearer token authentication
-- Secure password hashing
-- User profile updates
-- Password changing
-- PostgreSQL data persistence
-- Product listing and detail endpoints
-- Product search, filtering and sorting
-- New arrival, best seller, top rated and limited edition products
-- Related product suggestions
-- English, Azerbaijani and Polish product content
-- Persistent user wishlist
-- Persistent user shopping cart
-- Product quantity and size management
-- Product review submission
-- Automatic average product rating calculation
-- Order creation and order history
-- Automatic subtotal, VAT and total calculation
-- Automatic cart clearing after checkout
-- Request validation with Pydantic
-- Interactive Swagger and ReDoc documentation
-- Configurable CORS support
+## Local setup
 
-## Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python | Backend programming language |
-| FastAPI | REST API framework |
-| PostgreSQL | Relational database |
-| SQLAlchemy | Database ORM |
-| Pydantic | Request and response validation |
-| Uvicorn | ASGI development server |
-| psycopg2 | PostgreSQL database driver |
-| PBKDF2-HMAC | Secure password hashing |
-| Bearer Token | Protected endpoint authentication |
-
-## Project Structure
-
-```text
-cake-house-backend/
-├── app/
-│   ├── core/
-│   │   ├── config.py
-│   │   └── security.py
-│   ├── data/
-│   │   ├── products.py
-│   │   ├── reviews.py
-│   │   └── users.py
-│   ├── db_models/
-│   │   ├── cart.py
-│   │   ├── order.py
-│   │   ├── product.py
-│   │   ├── review.py
-│   │   ├── user.py
-│   │   └── wishlist.py
-│   ├── models/
-│   │   ├── auth.py
-│   │   ├── cart.py
-│   │   ├── order.py
-│   │   ├── review.py
-│   │   └── wishlist.py
-│   ├── routers/
-│   │   ├── auth.py
-│   │   ├── cart.py
-│   │   ├── orders.py
-│   │   ├── products.py
-│   │   ├── reviews.py
-│   │   └── wishlist.py
-│   ├── services/
-│   │   └── products.py
-│   └── database.py
-├── database/
-│   └── products_seed.sql
-├── scripts/
-│   └── seed_products.py
-├── .env
-├── .gitignore
-├── main.py
-├── requirements.txt
-└── README.md
-```
-
-## Requirements
-
-Before starting, install:
-
-- Python 3.10 or newer
-- PostgreSQL
-- Git
-- pip
-
-## Installation
-
-### 1. Clone the repository
-
-```bash
-git clone <backend-repository-url>
-cd cake-house-backend
-```
-
-### 2. Create a virtual environment
-
-Windows:
+Use Python 3.12 and PostgreSQL with the pgvector extension installed. The following PowerShell commands run from the backend directory.
 
 ```powershell
-py -m venv venv
-venv\Scripts\activate
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
 ```
 
-macOS or Linux:
+Set `DATABASE_URL` to a PostgreSQL connection URL and copy the generated value into `SECRET_KEY` in the local environment file. URL-encode special characters in database credentials. Keep this file private. The development fallback key changes at each restart. Production requires an explicit database URL and a stable secret. Configure `ORIGINS` with the exact browser origins, separated by commas.
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
+Run the following SQL in the selected database with a role allowed to enable the extension.
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-### 3. Install dependencies
+### Existing Cake House database
+
+Back up the database first. Retain the existing multilingual catalogue and embeddings. Skip seeding. The API creates missing tables, including `checkout_requests` and `order_address_extras`. It does not migrate existing columns. The application role needs permission to create missing tables at startup. Check any schema differences on a copy first.
+
+A product-only JSON snapshot can be taken from the configured database. This excludes accounts, transactions and embeddings. It does not replace a database backup.
 
 ```powershell
-py -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m scripts.catalog --export catalog.local.json
 ```
 
-The project uses the following packages:
+### Empty development database
 
-```text
-fastapi
-uvicorn
-sqlalchemy
-psycopg2-binary
-pydantic
-```
-
-## PostgreSQL Setup
-
-Open PostgreSQL SQL Shell (`psql`) and connect as the `postgres` administrator.
-
-Create the application user and database:
-
-```sql
-CREATE USER cake_house_user
-WITH PASSWORD 'cake_house_password';
-
-CREATE DATABASE cake_house_db
-OWNER cake_house_user;
-```
-
-Connect to the new database:
-
-```sql
-\c cake_house_db
-```
-
-Grant the required permissions:
-
-```sql
-GRANT USAGE, CREATE ON SCHEMA public TO cake_house_user;
-
-GRANT ALL PRIVILEGES
-ON ALL TABLES IN SCHEMA public
-TO cake_house_user;
-
-GRANT ALL PRIVILEGES
-ON ALL SEQUENCES IN SCHEMA public
-TO cake_house_user;
-
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-GRANT ALL ON TABLES TO cake_house_user;
-
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-GRANT ALL ON SEQUENCES TO cake_house_user;
-```
-
-List available databases:
-
-```sql
-\l
-```
-
-List the current database tables:
-
-```sql
-\dt
-```
-
-Exit SQL Shell:
-
-```sql
-\q
-```
-
-## Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-DATABASE_URL=postgresql://YOUR_USERNAME:YOUR_PASSWORD@localhost:5432/YOUR_DATABASE_NAME
-SECRET_KEY=YOUR_SECRET_KEY
-ACCESS_TOKEN_EXPIRE_MINUTES=1440
-ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
-
-### Environment variable reference
-
-| Variable | Description |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection URL |
-| `SECRET_KEY` | Secret used to sign access tokens |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | Access token lifetime |
-| `ORIGINS` | Comma-separated allowed frontend origins |
-
-Generate a secure secret key:
+Choose one catalogue source. The default demo reconstructs 16 products using the supplied evaluation IDs and titles. Descriptions, translations, inventory and some images are illustrative. IDs 11 through 16 reuse example photos. For the original catalogue, use an export that matches the reference product IDs, titles and eight translation fields.
 
 ```powershell
-py -c "import secrets; print(secrets.token_urlsafe(48))"
+.\.venv\Scripts\python.exe -m scripts.seed_products
+.\.venv\Scripts\python.exe -m scripts.generate_embeddings
 ```
 
-Never commit the real `.env` file to GitHub.
+To import a compatible export, replace the first command with `.\.venv\Scripts\python.exe -m scripts.seed_products --source catalog.local.json`. Both import modes refuse to modify a populated catalogue. The embedding command replaces product vectors in the selected database. Run it after updating searchable fields. It checks token lengths before writing. The first run downloads the multilingual MiniLM model and requires an internet connection and sufficient disk space.
 
-## Database Tables
-
-The backend automatically creates the required tables when it starts.
-
-| Table | Description |
-|---|---|
-| `users` | Registered user accounts |
-| `products` | Product information and translations |
-| `wishlist_items` | Products saved by users |
-| `cart_items` | User cart products, sizes and quantities |
-| `reviews` | Product reviews and ratings |
-| `orders` | Customer order and billing information |
-| `order_items` | Products belonging to an order |
-
-## Seed Products
-
-Product data can be inserted using the Python seed script:
+### Start the server
 
 ```powershell
-py scripts/seed_products.py
+.\.venv\Scripts\python.exe -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-The script:
+Open [the API reference](http://127.0.0.1:8000/docs). The companion storefront runs on port 5173. For a local administrator, register a dedicated account and assign it the admin role in the test database. New users have the customer role.
 
-- Creates missing tables
-- Inserts new products
-- Updates existing products by ID
-- Includes English, Azerbaijani and Polish fields
-- Preserves product images, tags, sizes and flags
+## Behaviour and constraints
 
-Alternatively, import the SQL seed file:
+- Cart quantities are distinct from available stock. Sizes share the same product inventory. A product with listed sizes requires a valid size.
+- Checkout locks the customer and affected products in a stable order. It recalculates prices and 5% VAT, deducts stock when the pending order is saved and removes matching quantities from the cart in one transaction. Repeating a request with the same customer, payload and `Idempotency-Key` returns the existing order. A different payload with that key returns HTTP 409.
+- Cash and bank transfer are payment selections. This application does not process a card payment, automate order cancellation or automatically return inventory after a manual status change.
+- Optional address data is stored separately so existing order columns are retained. The API rounds amounts with decimal arithmetic before writing to the original floating-point columns.
+- Administrator analytics count completed, delivered and paid orders as sales. Pricing suggestions leave stored prices unchanged.
+- `/hybrid-search/` combines multilingual keyword matches and selected semantic candidates with reciprocal rank fusion. `/ai-search/` ranks in-stock products by cosine similarity. Both apply filters and sorting to the retrieved candidate set. Standalone semantic search can return weak matches. Text queries must contain 2–300 characters after whitespace normalization.
+- The model is loaded on demand. Product vectors have 384 dimensions. Recommendations use product similarity with a category and flavour fallback when an embedding is absent.
 
-```sql
-\i 'C:/full/path/to/cake-house-backend/database/products_seed.sql'
-```
-
-Use forward slashes in the SQL file path on Windows.
-
-## Running the Server
-
-Start the development server:
+## Verification
 
 ```powershell
-uvicorn main:app --reload
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe -m pytest -q
 ```
 
-If `uvicorn` is not recognized:
+The six integration tests require `TEST_DATABASE_URL` pointing to a dedicated PostgreSQL database with pgvector enabled and schema creation privileges. Each test creates and removes its own temporary schema. Without this setting pytest skips those tests. The other 24 tests do not need a running database.
 
 ```powershell
-py -m uvicorn main:app --reload
+.\.venv\Scripts\python.exe -m scripts.evaluate_ai_search --repeat 3
+.\.venv\Scripts\python.exe -m scripts.validate_unseen_search
 ```
 
-The API will be available at:
-
-```text
-http://127.0.0.1:8000
-```
-
-Health response:
-
-```text
-GET http://127.0.0.1:8000/
-```
-
-```json
-{
-  "message": "Cake shop API is working"
-}
-```
-
-## API Documentation
-
-FastAPI generates interactive documentation automatically:
-
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- ReDoc: `http://127.0.0.1:8000/redoc`
-- OpenAPI JSON: `http://127.0.0.1:8000/openapi.json`
-
-## Authentication
-
-Protected endpoints require an access token:
-
-```http
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
-
-### Register example
-
-```http
-POST /auth/register
-Content-Type: application/json
-```
-
-```json
-{
-  "fullName": "Nihad Memmedzade",
-  "email": "nihad@example.com",
-  "password": "securePassword123"
-}
-```
-
-### Login example
-
-```http
-POST /auth/login
-Content-Type: application/json
-```
-
-```json
-{
-  "email": "nihad@example.com",
-  "password": "securePassword123"
-}
-```
-
-Successful authentication returns:
-
-```json
-{
-  "accessToken": "access-token",
-  "tokenType": "bearer",
-  "user": {
-    "id": 1,
-    "fullName": "Nihad Memmedzade",
-    "email": "nihad@example.com"
-  }
-}
-```
-
-## API Endpoints
-
-### Authentication
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `POST` | `/auth/register` | Create a user account | No |
-| `POST` | `/auth/login` | Log in | No |
-| `GET` | `/auth/me` | Get current user | Yes |
-| `PUT` | `/auth/me/profile` | Update profile | Yes |
-| `PUT` | `/auth/me/password` | Change password | Yes |
-
-### Products
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/products` | Get all products |
-| `GET` | `/products/{product_id}` | Get one product |
-| `GET` | `/products/filter` | Filter and sort products |
-| `GET` | `/products/search` | Search products |
-| `GET` | `/products/new-arrivals` | Get new arrivals |
-| `GET` | `/products/top-rated` | Get top rated products |
-| `GET` | `/products/best-seller` | Get best sellers |
-| `GET` | `/products/limited-edition` | Get limited edition products |
-| `GET` | `/products/{product_id}/related` | Get related products |
-
-### Reviews
-
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/products/{product_id}/reviews` | Get product reviews |
-| `POST` | `/products/{product_id}/reviews` | Submit a review |
-
-### Wishlist
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/wishlist` | Get user wishlist | Yes |
-| `POST` | `/wishlist/{product_id}` | Add product to wishlist | Yes |
-| `DELETE` | `/wishlist/{product_id}` | Remove product | Yes |
-
-### Cart
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/cart` | Get user cart | Yes |
-| `POST` | `/cart` | Add product to cart | Yes |
-| `PUT` | `/cart/{product_id}` | Update product quantity | Yes |
-| `DELETE` | `/cart/{product_id}` | Remove cart item | Yes |
-| `DELETE` | `/cart` | Clear the cart | Yes |
-
-### Orders
-
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/orders` | Get user orders | Yes |
-| `GET` | `/orders/{order_id}` | Get order details | Yes |
-| `POST` | `/orders` | Create an order | Yes |
-
-## Product Filtering
-
-Example:
-
-```text
-GET /products/filter?category=Classic%20Cake&flavors=Chocolate&minPrice=20&maxPrice=80&sort=priceLow&lang=en
-```
-
-Supported filter parameters:
-
-| Parameter | Description |
-|---|---|
-| `category` | Product category |
-| `flavors` | One or more flavors |
-| `tags` | Dietary or product tags |
-| `sizes` | One or more sizes |
-| `minPrice` | Minimum price |
-| `maxPrice` | Maximum price |
-| `sort` | Product sorting method |
-| `lang` | Product response language |
-
-Supported sorting values:
-
-```text
-priceLow
-priceHigh
-ratingHigh
-newest
-bestSeller
-```
-
-## Product Search
-
-```text
-GET /products/search?q=chocolate&lang=en
-```
-
-Search checks product titles, categories and flavors in all supported languages.
-
-## Multilingual Product Content
-
-Supported product languages:
-
-| Code | Language |
-|---|---|
-| `en` | English |
-| `az` | Azerbaijani |
-| `pl` | Polish |
-
-Examples:
-
-```text
-GET /products?lang=en
-GET /products?lang=az
-GET /products?lang=pl
-GET /products/1?lang=az
-GET /products/1/related?lang=pl
-GET /wishlist?lang=az
-GET /cart?lang=pl
-GET /orders?lang=en
-```
-
-If the selected language is unavailable, the API falls back to English.
-
-Localized product fields include:
-
-- Title
-- Category
-- Flavor
-- Description
-
-## Cart Behaviour
-
-A cart item is identified by:
-
-- User ID
-- Product ID
-- Selected size
-
-Adding the same product with the same size increases its quantity. Adding the same product with another size creates a separate cart item.
-
-Guest carts are handled by the frontend using local storage. Authenticated user carts are stored permanently in PostgreSQL.
-
-## Wishlist Behaviour
-
-Authenticated wishlists are stored in PostgreSQL. Duplicate products cannot be added because each user and product combination is unique.
-
-Guest wishlists are managed by the frontend using local storage.
-
-## Review Behaviour
-
-A review contains:
-
-- Customer name
-- Email address
-- Rating from 1 to 5
-- Review text
-- Creation date
-
-After a review is created, the backend recalculates and updates the product's average rating.
-
-## Order Behaviour
-
-When an order is created, the backend:
-
-1. Validates the authenticated user.
-2. Reads products from the submitted items or saved cart.
-3. Verifies that every product exists.
-4. Uses the current discounted price when available.
-5. Calculates the subtotal.
-6. Calculates 5% VAT.
-7. Creates the order and order items.
-8. Clears the authenticated user's cart.
-9. Returns the completed order.
-
-Order status starts as:
-
-```text
-pending
-```
-
-## Validation Rules
-
-Examples of request validation:
-
-- Full name must contain at least 2 characters
-- Password must contain at least 6 characters
-- Email must have a valid structure
-- Cart quantity must be at least 1
-- Review rating must be between 1 and 5
-- Review text must contain at least 5 characters
-- Billing fields are required during checkout
-
-## Common Status Codes
-
-| Code | Meaning |
-|---|---|
-| `200` | Request completed successfully |
-| `201` | Resource created successfully |
-| `400` | Invalid operation |
-| `401` | Missing, invalid or expired access token |
-| `404` | Requested resource was not found |
-| `409` | Resource already exists |
-| `422` | Request validation failed |
-| `500` | Internal server or database error |
-
-## Troubleshooting
-
-### 401 Unauthorized
-
-Make sure the request contains:
-
-```http
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
-
-Log in again if the token has expired.
-
-### PostgreSQL connection error
-
-Check that:
-
-- PostgreSQL is running
-- `DATABASE_URL` is correct
-- Database and user exist
-- The password is correct
-- PostgreSQL is listening on port `5432`
-
-### Permission denied for table
-
-Connect as `postgres` and run:
-
-```sql
-\c cake_house_db
-
-GRANT ALL PRIVILEGES
-ON ALL TABLES IN SCHEMA public
-TO cake_house_user;
-
-GRANT ALL PRIVILEGES
-ON ALL SEQUENCES IN SCHEMA public
-TO cake_house_user;
-```
-
-### 422 Unprocessable Content
-
-Compare the submitted JSON body with the endpoint schema shown in Swagger:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-### Frontend receives a CORS error
-
-Add the frontend URL to `ORIGINS`:
-
-```env
-ORIGINS=http://localhost:5173,http://127.0.0.1:5173
-```
-
-Restart the backend after changing `.env`.
-
-## Security Notes
-
-- Passwords are never stored as plain text.
-- Passwords use salted PBKDF2-HMAC-SHA256 hashes.
-- Protected endpoints require bearer authentication.
-- Access tokens contain an expiration time.
-- Sensitive configuration is loaded from `.env`.
-- `.env` must never be committed to GitHub.
-- Use a long random `SECRET_KEY` in production.
-- Restrict `ORIGINS` to trusted frontend domains in production.
-
-## Production Recommendations
-
-Before deployment:
-
-- Replace the development `SECRET_KEY`
-- Set the production PostgreSQL URL
-- Restrict allowed CORS origins
-- Disable Uvicorn reload mode
-- Use HTTPS
-- Add Alembic database migrations
-- Add automated tests
-- Add structured logging
-- Use a production ASGI server configuration
-- Store secrets in the hosting provider's environment settings
-
-## Frontend Integration
-
-The backend is designed for the Cake House React frontend.
-
-Default local addresses:
-
-```text
-Frontend: http://localhost:5173
-Backend:  http://127.0.0.1:8000
-API Docs: http://127.0.0.1:8000/docs
-```
-
-The frontend sends the access token using:
-
-```http
-Authorization: Bearer ACCESS_TOKEN
-```
-
-Product language is sent through the `lang` query parameter.
-
-## Author
-
-**Nihad Memmedzade**
-
-Cake House was developed as a full-stack university project using React, TypeScript, Redux Toolkit, FastAPI, SQLAlchemy and PostgreSQL.
+Run the evaluations on a separate, fully stocked reference catalogue with current embeddings. The 15 prepared and 9 additional queries measure keyword, semantic and hybrid retrieval. Generated CSV files go to `evaluation/runs/`. Files in `evaluation/archived/` are historical project evidence. New measurements depend on catalogue content, the model and the runtime environment. Latency in these scripts excludes HTTP transit.
