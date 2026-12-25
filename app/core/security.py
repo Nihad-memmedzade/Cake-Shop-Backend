@@ -2,6 +2,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -60,18 +61,13 @@ def create_access_token(user_id: int) -> str:
         "sub": str(user_id),
         "exp": int(
             (
-                datetime.now(timezone.utc)
-                + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+                datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
             ).timestamp()
         ),
     }
 
-    header_encoded = _base64url_encode(
-        json.dumps(header, separators=(",", ":")).encode()
-    )
-    payload_encoded = _base64url_encode(
-        json.dumps(payload, separators=(",", ":")).encode()
-    )
+    header_encoded = _base64url_encode(json.dumps(header, separators=(",", ":")).encode())
+    payload_encoded = _base64url_encode(json.dumps(payload, separators=(",", ":")).encode())
 
     signing_input = f"{header_encoded}.{payload_encoded}".encode("utf-8")
 
@@ -81,10 +77,7 @@ def create_access_token(user_id: int) -> str:
         hashlib.sha256,
     ).digest()
 
-    return (
-        f"{signing_input.decode('utf-8')}."
-        f"{_base64url_encode(signature)}"
-    )
+    return f"{signing_input.decode('utf-8')}.{_base64url_encode(signature)}"
 
 
 def decode_access_token(token: str) -> dict:
@@ -143,7 +136,7 @@ def get_current_user(
 def normalize_email(email: str) -> str:
     normalized = email.lower().strip()
 
-    if "@" not in normalized or "." not in normalized.split("@")[-1]:
+    if len(normalized) > 160 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", normalized):
         raise HTTPException(status_code=422, detail="Please enter a valid email address")
 
     return normalized
@@ -155,3 +148,16 @@ def to_public_user(user: User) -> dict:
         "fullName": user.fullName,
         "email": user.email,
     }
+
+
+def get_current_admin(
+    current_user: User = Depends(get_current_user),
+) -> User:
+
+    if current_user.role != "admin":
+        raise HTTPException(
+            status_code=403,
+            detail="Admin access required",
+        )
+
+    return current_user
