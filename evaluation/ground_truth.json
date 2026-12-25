@@ -1,0 +1,165 @@
+{
+  "project": "Cake House",
+  "purpose": "AI search evaluation — keyword / semantic / hybrid",
+  "catalog_product_count": 16,
+  "annotation_status": "provisional; verify with project owner before reporting metrics",
+  "relevance_rule": "Relevant means product explicitly matches the requested ingredient/flavor or dietary tag according to the provided English product metadata. AZ and PL queries use the same relevance judgments as their EN equivalents.",
+  "product_lookup": {
+    "1": "Chocolate Dream Cake",
+    "2": "Strawberry Cream Cake",
+    "3": "Red Velvet Cake",
+    "4": "Vanilla Birthday Cake",
+    "5": "Caramel Cheesecake",
+    "6": "Blueberry Delight Cake",
+    "7": "Oreo Crunch Cake",
+    "8": "Lemon Fresh Cake",
+    "9": "Black Forest Cake",
+    "10": "Pistachio Honey Cake",
+    "11": "Lemon Blueberry Cake",
+    "12": "Pistachio Cream Cake",
+    "13": "Oreo Cookies Cake",
+    "14": "Caramel Delight Cake",
+    "15": "Vanilla Raspberry Cake",
+    "16": "Cherry Chocolate Cake"
+  },
+  "queries": [
+    {
+      "id": "en_chocolate",
+      "language": "en",
+      "query": "chocolate cake",
+      "relevant_product_ids": [
+        1,
+        9,
+        16
+      ]
+    },
+    {
+      "id": "en_oreo",
+      "language": "en",
+      "query": "oreo cake",
+      "relevant_product_ids": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "en_pistachio",
+      "language": "en",
+      "query": "pistachio cake",
+      "relevant_product_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "en_caramel",
+      "language": "en",
+      "query": "caramel cake",
+      "relevant_product_ids": [
+        5,
+        14
+      ]
+    },
+    {
+      "id": "en_vegan",
+      "language": "en",
+      "query": "vegan cake",
+      "relevant_product_ids": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "az_chocolate",
+      "language": "az",
+      "query": "şokoladlı tort",
+      "relevant_product_ids": [
+        1,
+        9,
+        16
+      ]
+    },
+    {
+      "id": "az_oreo",
+      "language": "az",
+      "query": "oreolu tort",
+      "relevant_product_ids": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "az_pistachio",
+      "language": "az",
+      "query": "püstəli tort",
+      "relevant_product_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "az_caramel",
+      "language": "az",
+      "query": "karamelli tort",
+      "relevant_product_ids": [
+        5,
+        14
+      ]
+    },
+    {
+      "id": "az_vegan",
+      "language": "az",
+      "query": "veqan tort",
+      "relevant_product_ids": [
+        6,
+        8
+      ]
+    },
+    {
+      "id": "pl_chocolate",
+      "language": "pl",
+      "query": "tort czekoladowy",
+      "relevant_product_ids": [
+        1,
+        9,
+        16
+      ]
+    },
+    {
+      "id": "pl_oreo",
+      "language": "pl",
+      "query": "tort oreo",
+      "relevant_product_ids": [
+        7,
+        13
+      ]
+    },
+    {
+      "id": "pl_pistachio",
+      "language": "pl",
+      "query": "tort pistacjowy",
+      "relevant_product_ids": [
+        10,
+        12
+      ]
+    },
+    {
+      "id": "pl_caramel",
+      "language": "pl",
+      "query": "ciasto karmelowe",
+      "relevant_product_ids": [
+        5,
+        14
+      ]
+    },
+    {
+      "id": "pl_vegan",
+      "language": "pl",
+      "query": "ciasto wegańskie",
+      "relevant_product_ids": [
+        6,
+        8
+      ]
+    }
+  ]
+}
