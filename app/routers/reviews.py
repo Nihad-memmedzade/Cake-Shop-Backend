@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.core.security import normalize_email
 from app.database import get_db
 from app.db_models.review import Review
-from app.models.review import ReviewCreate, ReviewPublic
+from app.schemas.review import ReviewCreate, ReviewPublic
 from app.services.products import get_product_model_or_404, get_product_or_404
 
 router = APIRouter(prefix="/products", tags=["Reviews"])
