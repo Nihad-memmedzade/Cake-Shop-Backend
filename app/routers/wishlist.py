@@ -1,14 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.security import get_current_user
 from app.database import get_db
+from app.db_models.product import Product
 from app.db_models.user import User
 from app.db_models.wishlist import WishlistItem
-from app.models.wishlist import WishlistActionResponse
+from app.schemas.wishlist import WishlistActionResponse
+from app.services.inventory import lock_customer
 from app.services.products import (
     get_product_or_404,
-    get_product_with_quantity,
+    product_to_dict,
 )
 
 router = APIRouter(prefix="/wishlist", tags=["Wishlist"])
@@ -20,27 +23,13 @@ def get_wishlist(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    wishlist_items = (
-        db.query(WishlistItem)
-        .filter(WishlistItem.userId == current_user.id)
-        .order_by(WishlistItem.createdAt.desc())
-        .all()
+    statement = (
+        select(Product)
+        .join(WishlistItem, WishlistItem.productId == Product.id)
+        .where(WishlistItem.userId == current_user.id)
+        .order_by(WishlistItem.createdAt.desc(), WishlistItem.id.desc())
     )
-
-    products = []
-
-    for item in wishlist_items:
-        product = get_product_with_quantity(
-            db=db,
-            product_id=item.productId,
-            quantity=1,
-            lang=lang,
-        )
-
-        if product:
-            products.append(product)
-
-    return products
+    return [product_to_dict(product, lang) for product in db.scalars(statement)]
 
 
 @router.post(
@@ -53,6 +42,7 @@ def add_to_wishlist(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    lock_customer(db, current_user.id)
     get_product_or_404(
         db=db,
         product_id=product_id,
@@ -96,6 +86,7 @@ def remove_from_wishlist(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    lock_customer(db, current_user.id)
     wishlist_item = (
         db.query(WishlistItem)
         .filter(
@@ -118,4 +109,3 @@ def remove_from_wishlist(
         "message": "Product removed from wishlist",
         "productId": product_id,
     }
-    
