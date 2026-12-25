@@ -1,6 +1,3 @@
--- Generated from cake-house-backend/app/data/products.py
--- Images are stored as JSONB URL arrays, exactly like the backend product data.
-
 CREATE TABLE IF NOT EXISTS products (
   id INTEGER PRIMARY KEY,
   title VARCHAR(180) NOT NULL,

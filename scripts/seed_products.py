@@ -1,82 +1,31 @@
-import sys
+import argparse
+import json
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parents[1]
-sys.path.append(str(ROOT_DIR))
+from sqlalchemy import select, text
 
-from app.data.products import products
 from app.database import Base, SessionLocal, engine
 from app.db_models import Product
+from scripts.catalog import DEMO, check_catalog
 
 
-PRODUCT_FIELDS = [
-    "id",
-    "title",
-    "titleAz",
-    "titlePl",
-    "quantity",
-    "category",
-    "categoryAz",
-    "categoryPl",
-    "flavor",
-    "flavorAz",
-    "flavorPl",
-    "tags",
-    "price",
-    "discountedPrice",
-    "rating",
-    "images",
-    "brand",
-    "sizes",
-    "description",
-    "descriptionAz",
-    "descriptionPl",
-    "isNewArrival",
-    "isTopRated",
-    "isBestSeller",
-    "isLimitedEdition",
-]
-
-
-def normalize_product(product: dict) -> dict:
-    return {
-        field: product[field]
-        for field in PRODUCT_FIELDS
-        if field in product
-    }
-
-
-def seed_products() -> None:
+def seed_products(source: Path = DEMO):
+    rows = json.loads(source.read_text(encoding="utf-8-sig"))
+    check_catalog(rows)
     Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-
-    try:
-        for product_data in products:
-            payload = normalize_product(product_data)
-
-            product = (
-                db.query(Product)
-                .filter(Product.id == payload["id"])
-                .first()
-            )
-
-            if product is None:
-                db.add(Product(**payload))
-                continue
-
-            for key, value in payload.items():
-                setattr(product, key, value)
-
-        db.commit()
-        print(f"{len(products)} products seeded successfully.")
-
-    except Exception:
-        db.rollback()
-        raise
-
-    finally:
-        db.close()
+    with SessionLocal.begin() as db:
+        db.execute(text("LOCK TABLE products IN SHARE ROW EXCLUSIVE MODE"))
+        if db.scalar(select(Product.id).limit(1)) is not None:
+            raise SystemExit("Catalog is not empty. No products changed.")
+        db.add_all(Product(**row) for row in rows)
+        db.flush()
+        db.execute(
+            text("SELECT setval(pg_get_serial_sequence('products','id'),max(id)) FROM products")
+        )
+    print(f"Imported {len(rows)} products into an empty catalog.")
 
 
 if __name__ == "__main__":
-    seed_products()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--source", type=Path, default=DEMO)
+    seed_products(parser.parse_args().source)
